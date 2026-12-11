@@ -288,7 +288,7 @@ where
         let mut _localctx = SContextExt::new(_parentctx.clone(), recog.base.get_state());
         recog.base.enter_rule(_localctx.clone(), 0, RULE_s);
         let mut _localctx: Rc<SContextAll> = _localctx;
-        let result: Result<(), ANTLRError> = try {
+        let result: Result<(), ANTLRError> = (|| {
             //recog.base.enter_outer_alt(_localctx.clone(), 1);
             recog.base.enter_outer_alt(None, 1);
             {
@@ -299,7 +299,8 @@ where
             let tmp = recog.input.lt(-1).cloned();
             recog.ctx.as_ref().unwrap().set_stop(tmp);
             println!("test");
-        };
+            Ok(())
+        })();
         match result {
             Ok(_) => {}
             Err(e @ ANTLRError::FallThrough(_)) => return Err(e),
@@ -393,7 +394,7 @@ where
         let mut _localctx: Rc<AContextAll> = _localctx;
         let mut _prevctx = _localctx.clone();
         let _startState = 2;
-        let result: Result<(), ANTLRError> = try {
+        let result: Result<(), ANTLRError> = (|| {
             let mut _alt: isize;
             //recog.base.enter_outer_alt(_localctx.clone(), 1);
             recog.base.enter_outer_alt(None, 1);
@@ -436,7 +437,8 @@ where
                     _alt = recog.interpreter.adaptive_predict(0, &mut recog.base)?;
                 }
             }
-        };
+            Ok(())
+        })();
         match result {
             Ok(_) => {}
             Err(e @ ANTLRError::FallThrough(_)) => return Err(e),

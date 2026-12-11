@@ -548,7 +548,7 @@ where
         let mut _localctx: Rc\<<currentRule.ctxType>All> = _localctx;
 		<namedActions.init>
 		<locals; separator="\n">
-		let result: Result\<(), ANTLRError> = try {
+		let result: Result\<(), ANTLRError> = (|| {
 
 	<if(currentRule.hasLookaheadBlock)>
 			let mut _alt: isize;
@@ -556,7 +556,8 @@ where
 			<code>
 			<postamble; separator="\n">
 			<namedActions.after>
-		};
+			Ok(())
+		})();
 		match result {
 		Ok(_)=>{},
 		<if(exceptions)>
@@ -607,14 +608,15 @@ where
 		let _startState = <currentRule.startState>;
 		<namedActions.init>
 		<locals; separator="\n">
-		let result: Result\<(), ANTLRError> = try {
+		let result: Result\<(), ANTLRError> = (|| {
 	<if(currentRule.hasLookaheadBlock)>
 			let mut _alt: isize;
 	<endif>
 			<code>
 			<postamble; separator="\n">
 			<namedActions.after>
-		};
+			Ok(())
+		})();
 		match result {
 		Ok(_) => {},
 		<if(exceptions)>
@@ -944,7 +946,7 @@ let temp = <labelref(a.label,{.clone().unwrap()})>;
 <ctx_mut_action(a.label,{.<a.listName>.push(temp);})> >>
 
 TokenDecl(t) ::= "<t.name>: Option\<<TokenLabelType()>>"
-TokenTypeDecl(t) ::= "let mut <t.name>: isize;"
+TokenTypeDecl(t) ::= "let mut <t.name>: isize = -1;"
 TokenListDecl(t) ::= "<t.name>:Vec\<<TokenLabelType()>>"
 RuleContextDecl(r) ::= "<r.name>: Option\<Rc\<<r.ctxName>All\<'input>>>"
 RuleContextListDecl(rdecl) ::= "<rdecl.name>:Vec\<Rc\<<rdecl.ctxName>All\<'input>>>"

@@ -1,5 +1,4 @@
 #![crate_type = "lib"]
-#![feature(try_blocks)]
 //#![feature(nll)]
 #![feature(specialization)]
 // #![feature(generic_associated_types)]
