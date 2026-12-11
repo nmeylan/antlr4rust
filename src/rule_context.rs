@@ -36,7 +36,7 @@ pub trait RuleContext<'input>: CustomRuleContext<'input> {
 
 pub(crate) fn states_stack<'input, T: ParserRuleContext<'input> + ?Sized + 'input>(
     mut ctx: Rc<T>,
-) -> impl Iterator<Item = isize>
+) -> impl Iterator<Item = isize> + use<T>
 where
     T::Ctx: ParserNodeType<'input, Type = T>,
 {

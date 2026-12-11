@@ -431,7 +431,7 @@ public class BaseRustTest implements RuntimeTestSupport {
 				"[package]\n" +
 						"name = \"antlr-test\"\n" +
 						"version=\"0.1.0\"\n" +
-						"edition=\"2018\"\n" +
+						"edition=\"2024\"\n" +
 						"\n" +
 						"[dependencies]\n" +
 						"antlr-rust = { path = \"" + locateRuntimeSrc() + "\" }\n" +

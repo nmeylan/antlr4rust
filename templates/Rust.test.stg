@@ -7,7 +7,7 @@ True() ::= "true"
 Not(v) ::= "!<v>"
 Assert(s) ::= ""
 //Cast(t,v) ::= "cast::\<_,<t>>(&*<v>)"
-Cast(t,v) ::= <<(if let EContextAll::<t>(ctx) = &*<v> { ctx } else { panic!("can't cast")} )>>
+Cast(t,v) ::= <<(match &*<v> { EContextAll::<t>(ctx) => ctx, _ => panic!("can't cast") })>>
 Append(a,b) ::= "format!(\"{}{}\",<a>, <b>.unwrap())"
 AppendStr(a,b) ::= <%<a>.to_string() + &(<b>)%>
 Concat(a,b) ::= "<a><b>"

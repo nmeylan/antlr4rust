@@ -1,7 +1,7 @@
 #[macro_use]
 extern crate lazy_static;
 
-mod gen {
+mod r#gen {
     // use crate::gen::perflexer::PerfLexer;
     // use crate::gen::perfparser::PerfParser;
     // mod perflexer;

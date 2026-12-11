@@ -1,4 +1,4 @@
-mod gen {
+mod r#gen {
     mod csvlexer;
     mod csvlistener;
     mod csvparser;
@@ -12,11 +12,11 @@ mod gen {
     mod visitorcalcparser;
     mod visitorcalcvisitor;
 
-    use crate::gen::csvparser::CSVParserContextType;
-    use crate::gen::visitorbasiclexer::VisitorBasicLexer;
-    use crate::gen::visitorbasicparser::{VisitorBasicParser, VisitorBasicParserContextType};
-    use crate::gen::visitorbasicvisitor::VisitorBasicVisitorCompat;
-    use crate::gen::visitorcalclexer::VisitorCalcLexer;
+    use crate::r#gen::csvparser::CSVParserContextType;
+    use crate::r#gen::visitorbasiclexer::VisitorBasicLexer;
+    use crate::r#gen::visitorbasicparser::{VisitorBasicParser, VisitorBasicParserContextType};
+    use crate::r#gen::visitorbasicvisitor::VisitorBasicVisitorCompat;
+    use crate::r#gen::visitorcalclexer::VisitorCalcLexer;
     use antlr_rust::common_token_stream::CommonTokenStream;
     use antlr_rust::parser::ParserNodeType;
     use antlr_rust::token::Token;

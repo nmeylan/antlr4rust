@@ -3,7 +3,7 @@
 // #[macro_use]
 // extern crate lazy_static;
 
-mod gen {
+mod r#gen {
     use std::fmt::Write;
     use std::io::Read;
     use std::iter::FromIterator;
@@ -28,18 +28,18 @@ mod gen {
     use referencetoatnparser::ReferenceToATNParser;
     use xmllexer::XMLLexer;
 
-    use crate::gen::csvparser::{
+    use crate::r#gen::csvparser::{
         CSVParserContext, CSVParserContextType, CsvFileContext, HdrContext, RowContext,
     };
-    use crate::gen::csvvisitor::CSVVisitor;
-    use crate::gen::labelslexer::LabelsLexer;
-    use crate::gen::labelsparser::{EContextAll, LabelsParser};
-    use crate::gen::referencetoatnparser::{
+    use crate::r#gen::csvvisitor::CSVVisitor;
+    use crate::r#gen::labelslexer::LabelsLexer;
+    use crate::r#gen::labelsparser::{EContextAll, LabelsParser};
+    use crate::r#gen::referencetoatnparser::{
         ReferenceToATNParserContext, ReferenceToATNParserContextType,
     };
-    use crate::gen::simplelrlexer::SimpleLRLexer;
-    use crate::gen::simplelrlistener::SimpleLRListener;
-    use crate::gen::simplelrparser::{
+    use crate::r#gen::simplelrlexer::SimpleLRLexer;
+    use crate::r#gen::simplelrlistener::SimpleLRListener;
+    use crate::r#gen::simplelrparser::{
         SimpleLRParser, SimpleLRParserContext, SimpleLRParserContextType, SimpleLRTreeWalker,
     };
 

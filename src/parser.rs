@@ -338,11 +338,10 @@ where
         loop {
             let rule_index = ctx.get_rule_index();
             vec.push(rule_names.get(rule_index).unwrap_or(&"n/a").to_string());
-            ctx = if let Some(parent) = ctx.get_parent_ctx() {
-                parent
-            } else {
-                break;
-            }
+            ctx = match ctx.get_parent_ctx() {
+                Some(parent) => parent,
+                _ => break,
+            };
         }
         vec
     }
@@ -672,6 +671,6 @@ impl<T: ?Sized> ListenerId<T> {
 
 impl<T> ListenerId<T> {
     unsafe fn into_listener<U: ?Sized>(self, boxed: Box<U>) -> Box<T> {
-        Box::from_raw(Box::into_raw(boxed) as *mut T)
+        unsafe { Box::from_raw(Box::into_raw(boxed) as *mut T) }
     }
 }
