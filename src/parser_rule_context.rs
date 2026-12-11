@@ -15,7 +15,9 @@ use crate::parser::ParserNodeType;
 use crate::rule_context::{BaseRuleContext, CustomRuleContext, RuleContext};
 use crate::token::Token;
 use crate::token_factory::TokenFactory;
-use crate::tree::{ParseTree, ParseTreeVisitor, TerminalNode, Tree, VisitableDyn};
+use crate::tree::{
+    rule_node_text, NodeText, ParseTree, ParseTreeVisitor, TerminalNode, Tree, VisitableDyn,
+};
 
 /// Syntax tree node for particular parser rule.
 ///
@@ -252,7 +254,7 @@ pub struct BaseParserRuleContext<'input, Ctx: CustomRuleContext<'input>> {
 }
 
 impl<'input, Ctx: CustomRuleContext<'input>> Debug for BaseParserRuleContext<'input, Ctx> {
-    default fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), Error> {
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), Error> {
         f.write_str(type_name::<Self>())
     }
 }
@@ -387,6 +389,10 @@ impl<'input, Ctx: CustomRuleContext<'input> + TidAble<'input>> ParserRuleContext
     // }
 }
 
+impl<'input, Ctx: CustomRuleContext<'input>> NodeText for BaseParserRuleContext<'input, Ctx> {
+    fn get_node_text(&self, rule_names: &[&str]) -> String { rule_node_text(self, rule_names) }
+}
+
 impl<'input, Ctx: CustomRuleContext<'input>> Tree<'input> for BaseParserRuleContext<'input, Ctx> {
     fn get_parent(&self) -> Option<Rc<<Ctx::Ctx as ParserNodeType<'input>>::Type>> {
         self.get_parent_ctx()
@@ -423,7 +429,7 @@ impl<'input, Ctx: CustomRuleContext<'input> + TidAble<'input>> ParseTree<'input>
         }
     }
 
-    default fn get_text(&self) -> String {
+    fn get_text(&self) -> String {
         let children = self.get_children();
         let mut result = String::new();
 
@@ -564,6 +570,14 @@ where
     fn get_source_interval(&self) -> Interval { self.deref().get_source_interval() }
 
     fn get_text(&self) -> String { self.deref().get_text() }
+}
+
+impl<'input, T, I> NodeText for T
+where
+    T: DerefSeal<Target = I> + 'input + Debug + Tid<'input>,
+    I: ParserRuleContext<'input> + 'input + ?Sized,
+{
+    fn get_node_text(&self, rule_names: &[&str]) -> String { rule_node_text(self, rule_names) }
 }
 
 impl<'input, T, I> Tree<'input> for T

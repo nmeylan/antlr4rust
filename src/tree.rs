@@ -90,20 +90,17 @@ pub trait NodeText {
     fn get_node_text(&self, rule_names: &[&str]) -> String;
 }
 
-impl<T> NodeText for T {
-    default fn get_node_text(&self, _rule_names: &[&str]) -> String { "<unknown>".to_owned() }
-}
-
-impl<'input, T: CustomRuleContext<'input>> NodeText for T {
-    default fn get_node_text(&self, rule_names: &[&str]) -> String {
-        let rule_index = self.get_rule_index();
-        let rule_name = rule_names[rule_index];
-        let alt_number = self.get_alt_number();
-        if alt_number != INVALID_ALT {
-            return format!("{}:{}", rule_name, alt_number);
-        }
-        return rule_name.to_owned();
+pub(crate) fn rule_node_text<'input>(
+    ctx: &(impl CustomRuleContext<'input> + ?Sized),
+    rule_names: &[&str],
+) -> String {
+    let rule_index = ctx.get_rule_index();
+    let rule_name = rule_names[rule_index];
+    let alt_number = ctx.get_alt_number();
+    if alt_number != INVALID_ALT {
+        return format!("{}:{}", rule_name, alt_number);
     }
+    return rule_name.to_owned();
 }
 
 #[doc(hidden)]

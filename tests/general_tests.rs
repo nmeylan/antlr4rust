@@ -1,4 +1,3 @@
-#![feature(specialization)]
 //! Integration tests
 
 // #[macro_use]

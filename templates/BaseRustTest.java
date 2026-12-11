@@ -640,8 +640,7 @@ public class BaseRustTest implements RuntimeTestSupport {
 	protected void writeParserTestFile(String parserName, String lexerName,
 									   String listenerName, String visitorName,
 									   String parserStartRuleName, boolean debug) {
-		ST outputFileST = new ST("#![feature(specialization)]\n" +
-				"mod <importLexer>;\n" +
+		ST outputFileST = new ST("mod <importLexer>;\n" +
 				"use <importLexer>::*;\n" +
 				"mod <importParser>;\n" +
 				"use <importParser>::*;\n" +
