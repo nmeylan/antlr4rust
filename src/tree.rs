@@ -5,10 +5,11 @@ use std::borrow::Borrow;
 use std::fmt::{Debug, Formatter};
 use std::iter::from_fn;
 use std::marker::PhantomData;
-use std::ops::{CoerceUnsized, Deref};
+use std::ops::Deref;
 use std::rc::Rc;
 
 use crate::atn::INVALID_ALT;
+use crate::coerce::CoerceFrom;
 use crate::char_stream::InputData;
 use crate::int_stream::EOF;
 use crate::interval_set::Interval;
@@ -402,11 +403,11 @@ where
     /// Walks recursively over tree `t` with `listener`
     pub fn walk<Listener, Ctx>(mut listener: Box<Listener>, t: &Ctx) -> Box<Listener>
     where
-        for<'x> &'x mut Listener: CoerceUnsized<&'x mut T>,
-        for<'x> &'x Ctx: CoerceUnsized<&'x Node::Type>,
+        T: CoerceFrom<Listener>,
+        Node::Type: CoerceFrom<Ctx>,
     {
         // let mut listener = listener as Box<T>;
-        Self::walk_inner(listener.as_mut(), t as &Node::Type);
+        Self::walk_inner(T::coerce_mut(listener.as_mut()), Node::Type::coerce_ref(t));
 
         // just cast back
         // unsafe { Box::<Listener>::from_raw(Box::into_raw(listener) as *mut _) }

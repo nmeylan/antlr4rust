@@ -156,6 +156,8 @@ pub trait LabelsParserContext<'input>:
 {
 }
 
+antlr_rust::coerce_from! { 'input : LabelsParserContext<'input> }
+
 impl<'input> LabelsParserContext<'input> for TerminalNode<'input, LabelsParserContextType> {}
 impl<'input> LabelsParserContext<'input> for ErrorNode<'input, LabelsParserContextType> {}
 

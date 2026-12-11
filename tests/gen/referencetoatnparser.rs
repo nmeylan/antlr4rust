@@ -139,6 +139,8 @@ pub trait ReferenceToATNParserContext<'input>: for<'x> Listenable<dyn ReferenceT
 {
 }
 
+antlr_rust::coerce_from! { 'input : ReferenceToATNParserContext<'input> }
+
 impl<'input> ReferenceToATNParserContext<'input>
     for TerminalNode<'input, ReferenceToATNParserContextType>
 {

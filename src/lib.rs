@@ -2,7 +2,6 @@
 #![feature(try_blocks)]
 //#![feature(nll)]
 #![feature(specialization)]
-#![feature(coerce_unsized)]
 // #![feature(generic_associated_types)]
 #![warn(rust_2018_idioms)]
 #![warn(missing_docs)] // warn if there is missing docs
@@ -90,6 +89,8 @@ pub use parking_lot::RwLock;
 pub use better_any::{impl_tid, type_id, Tid, TidAble, TidExt};
 
 #[doc(inline)]
+pub use coerce::CoerceFrom;
+#[doc(inline)]
 pub use error_strategy::{BailErrorStrategy, DefaultErrorStrategy, ErrorStrategy};
 
 pub use input_stream::InputStream;
@@ -164,6 +165,7 @@ pub mod trees;
 mod utils;
 //pub mod tokenstream_rewriter_test;
 mod atn_type;
+mod coerce;
 // mod context_factory;
 pub mod rule_context;
 pub mod vocabulary;

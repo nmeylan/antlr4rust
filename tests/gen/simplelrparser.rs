@@ -134,6 +134,8 @@ pub trait SimpleLRParserContext<'input>:
 {
 }
 
+antlr_rust::coerce_from! { 'input : SimpleLRParserContext<'input> }
+
 impl<'input> SimpleLRParserContext<'input> for TerminalNode<'input, SimpleLRParserContextType> {}
 impl<'input> SimpleLRParserContext<'input> for ErrorNode<'input, SimpleLRParserContextType> {}
 

@@ -2,12 +2,13 @@
 use std::borrow::Borrow;
 use std::cell::{Cell, RefCell};
 use std::marker::PhantomData;
-use std::ops::{CoerceUnsized, Deref, DerefMut};
+use std::ops::{Deref, DerefMut};
 use std::rc::Rc;
 use std::sync::Arc;
 
 use crate::atn::ATN;
 use crate::atn_simulator::IATNSimulator;
+use crate::coerce::CoerceFrom;
 use crate::error_listener::{ConsoleErrorListener, ErrorListener, ProxyErrorListener};
 use crate::error_strategy::ErrorStrategy;
 use crate::errors::ANTLRError;
@@ -223,8 +224,7 @@ where
     Ctx: ParserNodeType<'input, TF = I::TF>,
     T: ParseTreeListener<'input, Ctx> + ?Sized,
     Ctx::Type: Listenable<T>,
-    Rc<TerminalNode<'input, Ctx>>: CoerceUnsized<Rc<Ctx::Type>>,
-    Rc<ErrorNode<'input, Ctx>>: CoerceUnsized<Rc<Ctx::Type>>,
+    Ctx::Type: CoerceFrom<TerminalNode<'input, Ctx>> + CoerceFrom<ErrorNode<'input, Ctx>>,
 {
     fn get_interpreter(&self) -> &ParserATNSimulator { self.interp.as_ref() }
 
@@ -248,7 +248,7 @@ where
                 self.ctx
                     .as_deref()
                     .unwrap()
-                    .add_child(node.clone() as Rc<Ctx::Type>);
+                    .add_child(CoerceFrom::coerce_rc(node.clone()));
                 for listener in &mut self.parse_listeners {
                     listener.visit_error_node(&*node)
                 }
@@ -257,7 +257,7 @@ where
                 self.ctx
                     .as_deref()
                     .unwrap()
-                    .add_child(node.clone() as Rc<Ctx::Type>);
+                    .add_child(CoerceFrom::coerce_rc(node.clone()));
                 for listener in &mut self.parse_listeners {
                     listener.visit_terminal(&*node)
                 }
@@ -360,8 +360,7 @@ where
     Ctx: ParserNodeType<'input, TF = I::TF>,
     T: ParseTreeListener<'input, Ctx> + ?Sized,
     Ctx::Type: Listenable<T>,
-    Rc<TerminalNode<'input, Ctx>>: CoerceUnsized<Rc<Ctx::Type>>,
-    Rc<ErrorNode<'input, Ctx>>: CoerceUnsized<Rc<Ctx::Type>>,
+    Ctx::Type: CoerceFrom<TerminalNode<'input, Ctx>> + CoerceFrom<ErrorNode<'input, Ctx>>,
 {
     pub fn new_base_parser(input: I, interpreter: Arc<ParserATNSimulator>, ext: Ext) -> Self {
         Self {
@@ -403,7 +402,7 @@ where
                 self.ctx
                     .as_ref()
                     .unwrap()
-                    .add_child(self.create_error_node(token.clone()) as Rc<Ctx::Type>);
+                    .add_child(CoerceFrom::coerce_rc(self.create_error_node(token.clone())));
             }
         }
         return Ok(token);
@@ -424,7 +423,7 @@ where
                 self.ctx
                     .as_ref()
                     .unwrap()
-                    .add_child(self.create_error_node(t.clone()) as Rc<Ctx::Type>);
+                    .add_child(CoerceFrom::coerce_rc(self.create_error_node(t.clone())));
             }
         }
         return Ok(t);
@@ -439,10 +438,10 @@ where
     /// todo
     pub fn add_parse_listener<L>(&mut self, listener: Box<L>) -> ListenerId<L>
     where
-        Box<L>: CoerceUnsized<Box<T>>,
+        T: CoerceFrom<L>,
     {
         let id = ListenerId::new(&listener);
-        self.parse_listeners.push(listener);
+        self.parse_listeners.push(T::coerce_box(listener));
         id
     }
 
@@ -450,7 +449,7 @@ where
     /// `listener_id` is returned when listener is added via `add_parse_listener`
     pub fn remove_parse_listener<L>(&mut self, listener_id: ListenerId<L>) -> Box<L>
     where
-        Box<L>: CoerceUnsized<Box<T>>,
+        T: CoerceFrom<L>,
     {
         let index = self
             .parse_listeners

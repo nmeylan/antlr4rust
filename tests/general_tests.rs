@@ -1,6 +1,5 @@
 #![feature(try_blocks)]
 #![feature(specialization)]
-#![feature(coerce_unsized)]
 //! Integration tests
 
 // #[macro_use]
@@ -193,6 +192,24 @@ if (x < x && a > 0) then duh
         assert_eq!(
             result.unwrap().to_string_tree(&*parser),
             "(csvFile (hdr (row (field V123) , (field V2) \\n)) (row (field d1) , (field d2) \\n))"
+        );
+    }
+
+    #[test]
+    fn rule_context_to_string_csv() {
+        use antlr_rust::parser_rule_context::RuleContextExt;
+        use csvparser::CsvFileContextAttrs;
+
+        let tf = ArenaCommonFactory::default();
+        let lexer =
+            CSVLexer::new_with_token_factory(InputStream::new("V123,V2\nd1,d2\n".into()), &tf);
+        let token_source = CommonTokenStream::new(lexer);
+        let mut parser = CSVParser::new(token_source);
+        let result = parser.csvFile().unwrap();
+        let row = result.row_all().pop().unwrap();
+        assert_eq!(
+            row.to_string(Some(&["csvFile", "hdr", "row", "field"]), None),
+            "[row csvFile]"
         );
     }
 

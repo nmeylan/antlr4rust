@@ -144,6 +144,8 @@ pub trait CSVParserContext<'input>:
 {
 }
 
+antlr_rust::coerce_from! { 'input : CSVParserContext<'input> }
+
 impl<'input, 'x, T> VisitableDyn<T> for dyn CSVParserContext<'input> + 'input
 where
     T: CSVVisitor<'input> + 'x,

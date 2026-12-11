@@ -3,11 +3,12 @@ use std::any::{type_name, Any};
 use std::borrow::{Borrow, BorrowMut};
 use std::cell::{Ref, RefCell, RefMut};
 use std::fmt::{Debug, Error, Formatter};
-use std::ops::{CoerceUnsized, Deref, DerefMut};
+use std::ops::{Deref, DerefMut};
 use std::rc::Rc;
 
 use better_any::{Tid, TidAble, TidExt};
 
+use crate::coerce::CoerceFrom;
 use crate::errors::ANTLRError;
 use crate::interval_set::Interval;
 use crate::parser::ParserNodeType;
@@ -136,7 +137,7 @@ pub trait RuleContextExt<'input>: ParserRuleContext<'input> {
     where
         Z: ParserRuleContext<'input, Ctx = Self::Ctx, TF = Self::TF> + ?Sized + 'input,
         Self::Ctx: ParserNodeType<'input, Type = Z>,
-        Rc<Self>: CoerceUnsized<Rc<Z>>;
+        Z: CoerceFrom<Self>;
 
     #[doc(hidden)]
     fn accept_children<V>(&self, visitor: &mut V)
@@ -150,10 +151,10 @@ impl<'input, T: ParserRuleContext<'input> + ?Sized + 'input> RuleContextExt<'inp
     where
         Z: ParserRuleContext<'input, Ctx = T::Ctx, TF = T::TF> + ?Sized + 'input,
         T::Ctx: ParserNodeType<'input, Type = Z>,
-        Rc<T>: CoerceUnsized<Rc<Z>>,
+        Z: CoerceFrom<T>,
     {
         let mut result = String::from("[");
-        let mut next: Option<Rc<Z>> = Some(self.clone() as Rc<Z>);
+        let mut next: Option<Rc<Z>> = Some(Z::coerce_rc(self.clone()));
         while let Some(ref p) = next {
             if stop.is_some() && (stop.is_none() || Rc::ptr_eq(p, stop.as_ref().unwrap())) {
                 break;

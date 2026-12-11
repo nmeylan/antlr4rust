@@ -124,6 +124,8 @@ fn exit_<lname>(&mut self, _ctx: &<lname; format="cap">Context\<'input>) { \}}; 
 
 }
 
+antlr_rust::coerce_from!{ 'input : <file.grammarName>Listener\<'input> }
+
 >>
 
 BaseListenerFile(file, header, namedActions) ::= <<>>
@@ -294,6 +296,8 @@ pub trait <parser.name>Context\<'input>:
 	<if(file.genVisitor)>for\<'x> Visitable\<dyn <parser.grammarName>Visitor\<'input> + 'x > + <endif>
 	ParserRuleContext\<'input, TF=<TokenFactory()>, Ctx=<parser.name>ContextType>
 {}
+
+antlr_rust::coerce_from!{ 'input : <parser.name>Context\<'input> }
 
 <if(file.genVisitor)>
 impl\<'input, 'x, T> VisitableDyn\<T> for dyn <parser.name>Context\<'input> + 'input
