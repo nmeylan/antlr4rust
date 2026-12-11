@@ -27,14 +27,11 @@ But if you want to build or change generator yourself:
 For now development is going on in this repository 
 but eventually it will be merged to main ANTLR4 repo
 
-Since version `0.3` works on stable rust.
-Previous versions are not maintained any more 
-so in case of nightly breakage you should migrate to the latest version. 
+Builds on stable Rust 1.100 or newer (see `rust-version` in Cargo.toml).
 
 ###### Long term improvements
 
 things to consider for next versions:
-- [ ] attempt a workaround to use stable rust
 - [ ] remove proc macro dependency
 - [ ] move to once_cell completely
 - [ ] rustfmt in antlr tool

@@ -8,6 +8,7 @@ documentation = "https://docs.rs/antlr-rust"
 description = "ANTLR4 runtime for Rust"
 readme = "README.md"
 edition = "2018"
+rust-version = "1.100"
 license = "BSD-3-Clause"
 keywords = ["ANTLR","ANTLR4","parsing","runtime"]
 categories = ["parsing"]
