@@ -641,7 +641,6 @@ public class BaseRustTest implements RuntimeTestSupport {
 									   String listenerName, String visitorName,
 									   String parserStartRuleName, boolean debug) {
 		ST outputFileST = new ST("#![feature(try_blocks)]\n" +
-				"#![feature(inner_deref)]\n" +
 				"#![feature(specialization)]\n" +
 				"mod <importLexer>;\n" +
 				"use <importLexer>::*;\n" +

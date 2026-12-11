@@ -1,13 +1,8 @@
 #![feature(try_blocks)]
-#![feature(inner_deref)]
-#![feature(test)]
 #[macro_use]
 extern crate lazy_static;
-extern crate test;
 
 mod gen {
-    use test::Bencher;
-
     // use crate::gen::perflexer::PerfLexer;
     // use crate::gen::perfparser::PerfParser;
     // mod perflexer;
@@ -19,7 +14,7 @@ mod gen {
     // fn performance(){
     #[ignore]
     // #[bench]
-    fn performance(_b: &mut Bencher) {
+    fn performance() {
         // b.iter(|| {
         //     let lexer = PerfLexer::new(Box::new(InputStream::new(input.to_string())));
         //     let source = CommonTokenStream::new(lexer);
